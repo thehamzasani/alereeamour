@@ -1,19 +1,32 @@
-import type { Config } from "tailwindcss";
+import type { Config } from 'tailwindcss'
 
 const config: Config = {
-  content: [
-    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  darkMode: ['class'],
+  content: ['./src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        brand: {
+          DEFAULT: '#C2185B',
+          light:   '#F8BBD0',
+          dark:    '#880E4F',
+          gold:    '#D4AF37',
+          cream:   '#F5EFE6',
+          border:  '#EDD5CC',
+        },
+      },
+      fontFamily: {
+        display: ['var(--font-playfair)', 'serif'],
+        sans:    ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        accent:  ['var(--font-cormorant)', 'serif'],
+      },
+      borderRadius: {
+        lg: 'var(--radius)',
+        md: 'calc(var(--radius) - 2px)',
+        sm: 'calc(var(--radius) - 4px)',
       },
     },
   },
-  plugins: [],
-};
-export default config;
+  plugins: [require('tailwindcss-animate')],
+}
+export default config
