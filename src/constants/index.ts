@@ -1,5 +1,3 @@
-import { Heart, Cake, Sparkles, Users, Star } from 'lucide-react'
-
 export const OCCASIONS = [
   { value: 'VALENTINES', label: "Valentine's Day", icon: 'Heart' },
   { value: 'ANNIVERSARY', label: 'Anniversary', icon: 'Star' },

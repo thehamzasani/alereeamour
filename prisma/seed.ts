@@ -631,8 +631,8 @@ async function main() {
   const orderDate2 = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000)
   const orderDate3 = new Date(now.getTime() - 3 * 24 * 60 * 60 * 1000)
 
-  // Get the first product variant for each product to use in orders
-  const allVariants = await db.productVariant.findMany({ take: 10, orderBy: { createdAt: 'asc' } })
+  // Get all product variants to use in orders
+  const allVariants = await db.productVariant.findMany({ orderBy: { createdAt: 'asc' } })
 
   // Find specific variants we need
   const variant1 = allVariants[0] // Eternal Knot Silver
