@@ -9,7 +9,7 @@ import { Progress } from '@/components/ui/progress'
 import EmptyState from '@/components/shared/EmptyState'
 import { useCart } from '@/hooks/useCart'
 import { formatPrice, getEffectivePrice } from '@/lib/utils'
-import { FREE_SHIPPING_THRESHOLD, MAX_GIFT_MESSAGE_LENGTH } from '@/constants'
+import { FREE_SHIPPING_THRESHOLD } from '@/constants'
 
 export default function CartDrawer() {
   const { items, subtotal, count, removeItem, updateQty } = useCart()
@@ -104,16 +104,7 @@ export default function CartDrawer() {
                         </p>
                       )}
                       {item.giftWrap && (
-                        <div className="flex flex-wrap gap-1">
-                          <Badge variant="secondary" className="text-[10px]">
-                            Gift Wrap
-                          </Badge>
-                          {item.giftMessage && (
-                            <p className="w-full truncate text-[10px] text-muted-foreground">
-                              &ldquo;{item.giftMessage.slice(0, MAX_GIFT_MESSAGE_LENGTH)}&rdquo;
-                            </p>
-                          )}
-                        </div>
+                        <Badge variant="secondary" className="text-[10px]">Gift Wrap</Badge>
                       )}
                       <div className="mt-1 flex items-center justify-between">
                         <div className="flex items-center gap-1">

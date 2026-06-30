@@ -52,7 +52,6 @@ export interface CartItemWithProduct {
   quantity: number
   personalizationText?: string | null
   giftWrap: boolean
-  giftMessage?: string | null
   createdAt: Date
   updatedAt: Date
   product: {

@@ -25,7 +25,6 @@ export function useCart() {
       quantity?: number
       personalizationText?: string
       giftWrap?: boolean
-      giftMessage?: string
     }) => {
       const res = await fetch('/api/cart', {
         method: 'POST',

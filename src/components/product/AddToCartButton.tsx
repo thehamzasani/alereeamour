@@ -12,7 +12,6 @@ interface AddToCartButtonProps {
   productId: string
   personalizationText?: string
   giftWrap?: boolean
-  giftMessage?: string
   disabled?: boolean
   outOfStock?: boolean
   className?: string
@@ -24,7 +23,6 @@ export default function AddToCartButton({
   productId,
   personalizationText,
   giftWrap,
-  giftMessage,
   disabled,
   outOfStock,
   className,
@@ -38,7 +36,7 @@ export default function AddToCartButton({
     if (adding || disabled || outOfStock) return
     setAdding(true)
     addItem(
-      { productId, variantId, personalizationText, giftWrap, giftMessage },
+      { productId, variantId, personalizationText, giftWrap },
       {
         onSuccess: () => {
           setShowCheck(true)

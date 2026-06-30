@@ -25,7 +25,6 @@ export default function ProductClientSide({ product }: ProductClientSideProps) {
   const [quantity, setQuantity] = useState(1)
   const [personalizationText, setPersonalizationText] = useState('')
   const [giftWrap, setGiftWrap] = useState(false)
-  const [giftMessage, setGiftMessage] = useState('')
   const sentinelRef = useRef<HTMLDivElement>(null)
 
   const effectivePrice = selectedVariant ? getEffectivePrice(selectedVariant) : 0
@@ -38,7 +37,6 @@ export default function ProductClientSide({ product }: ProductClientSideProps) {
     productId: product.id,
     personalizationText: personalizationText || undefined,
     giftWrap: giftWrap || undefined,
-    giftMessage: giftMessage || undefined,
     outOfStock: maxStock === 0,
   }
 
@@ -81,20 +79,6 @@ export default function ProductClientSide({ product }: ProductClientSideProps) {
             onChange={setPersonalizationText}
           />
         )}
-
-        {/* Gift Message */}
-        <div className="space-y-1.5">
-          <p className="text-sm font-medium text-foreground">Gift Message (optional)</p>
-          <textarea
-            value={giftMessage}
-            onChange={(e) => setGiftMessage(e.target.value.slice(0, 150))}
-            placeholder="Write a short gift message..."
-            rows={2}
-            className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none transition-colors placeholder:text-muted-foreground focus-visible:ring-1 focus-visible:ring-ring"
-            maxLength={150}
-          />
-          <p className="text-right text-xs text-muted-foreground">{giftMessage.length}/150</p>
-        </div>
 
         {/* Gift Wrap */}
         {product.giftWrappingEligible && (

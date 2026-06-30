@@ -13,7 +13,6 @@ interface StickyAddToCartProps {
     productId: string
     personalizationText?: string
     giftWrap?: boolean
-    giftMessage?: string
     outOfStock?: boolean
   }
   sentinelRef: React.RefObject<HTMLDivElement | null>
