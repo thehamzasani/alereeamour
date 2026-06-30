@@ -17,6 +17,14 @@ export const checkoutSchema = z
     }),
     couponCode: z.string().optional(),
     giftCardCode: z.string().optional(),
+    items: z
+      .array(
+        z.object({
+          cartItemId: z.string().cuid(),
+          giftMessage: z.string().max(150).optional(),
+        })
+      )
+      .optional(),
   })
   .superRefine((data, ctx) => {
     if (!data.addressId) {
