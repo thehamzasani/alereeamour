@@ -1,7 +1,22 @@
 import { Html, Head, Body, Container, Section, Text, Button, Preview, Hr } from '@react-email/components'
 
+interface ItemData {
+  name: string
+  quantity: number
+  price: number
+}
+
 interface OrderConfirmedEmailProps {
-  order: { orderNumber: string; items: { name: string; quantity: number; price: number }[]; subtotal: number; shippingAmount: number; codFee: number; total: number }
+  order: {
+    id: string
+    orderNumber: string
+    items: ItemData[]
+    subtotal: number
+    shippingAmount: number
+    codFee: number
+    discountAmount?: number
+    total: number
+  }
   user: { name: string }
 }
 
@@ -21,14 +36,46 @@ export default function OrderConfirmedEmail({ order, user }: OrderConfirmedEmail
             <Text style={textStyle}>
               Thank you for your order! Your order number is <strong>{order.orderNumber}</strong>.
             </Text>
-            <Text style={summaryStyle}>
-              Subtotal: PKR {order.subtotal.toLocaleString()}
-              {order.shippingAmount > 0 && `\nShipping: PKR ${order.shippingAmount.toLocaleString()}`}
-              {order.codFee > 0 && `\nCOD Fee: PKR ${order.codFee.toLocaleString()}`}
-              {`\nTotal: PKR ${order.total.toLocaleString()}`}
-            </Text>
+            {order.items.length > 0 && (
+              <Section style={itemsTableStyle}>
+                <Text style={sectionTitleStyle}>Items</Text>
+                {order.items.map((item, idx) => (
+                  <Section key={idx} style={itemRowStyle}>
+                    <Text style={itemNameStyle}>{item.name}</Text>
+                    <Text style={itemQtyStyle}>Qty: {item.quantity}</Text>
+                    <Text style={itemPriceStyle}>PKR {item.price.toLocaleString()}</Text>
+                  </Section>
+                ))}
+              </Section>
+            )}
+            <Section style={totalSectionStyle}>
+              <Text style={totalRowStyle}>
+                <span>Subtotal</span>
+                <span>PKR {order.subtotal.toLocaleString()}</span>
+              </Text>
+              {order.discountAmount ? (
+                <Text style={totalRowStyle}>
+                  <span>Discount</span>
+                  <span>-PKR {order.discountAmount.toLocaleString()}</span>
+                </Text>
+              ) : null}
+              <Text style={totalRowStyle}>
+                <span>Shipping</span>
+                <span>{order.shippingAmount > 0 ? `PKR ${order.shippingAmount.toLocaleString()}` : 'FREE'}</span>
+              </Text>
+              {order.codFee > 0 && (
+                <Text style={totalRowStyle}>
+                  <span>COD Fee</span>
+                  <span>PKR {order.codFee.toLocaleString()}</span>
+                </Text>
+              )}
+              <Text style={grandTotalStyle}>
+                <span>Total</span>
+                <span>PKR {order.total.toLocaleString()}</span>
+              </Text>
+            </Section>
             <Section style={buttonContainerStyle}>
-              <Button href={`${process.env.NEXT_PUBLIC_APP_URL}/account/orders/${order.orderNumber}`} style={buttonStyle}>
+              <Button href={`${process.env.NEXT_PUBLIC_APP_URL}/account/orders/${order.id}`} style={buttonStyle}>
                 Track Your Order
               </Button>
             </Section>
@@ -48,7 +95,15 @@ const logoStyle = { color: '#ffffff', fontSize: '20px', fontWeight: 700, letterS
 const contentStyle = { backgroundColor: '#ffffff', borderRadius: '0 0 8px 8px', padding: '32px 24px' }
 const headingStyle = { color: '#1C1C1E', fontSize: '24px', fontWeight: 700, margin: '0 0 16px' }
 const textStyle = { color: '#6B6B6B', fontSize: '14px', lineHeight: '1.6', margin: '0 0 12px' }
-const summaryStyle = { color: '#1C1C1E', fontSize: '14px', lineHeight: '1.8', margin: '0 0 16px', whiteSpace: 'pre-line' as const }
+const itemsTableStyle = { margin: '16px 0', borderTop: '1px solid #EDD5CC', borderBottom: '1px solid #EDD5CC', padding: '12px 0' }
+const sectionTitleStyle = { color: '#1C1C1E', fontSize: '14px', fontWeight: 600, margin: '0 0 8px' }
+const itemRowStyle = { display: 'flex' as const, justifyContent: 'space-between' as const, alignItems: 'center' as const, padding: '4px 0' }
+const itemNameStyle = { color: '#1C1C1E', fontSize: '13px', margin: 0, flex: 1 }
+const itemQtyStyle = { color: '#6B6B6B', fontSize: '12px', margin: '0 12px', minWidth: 40 }
+const itemPriceStyle = { color: '#1C1C1E', fontSize: '13px', fontWeight: 600, margin: 0, minWidth: 60, textAlign: 'right' as const }
+const totalSectionStyle = { margin: '16px 0' }
+const totalRowStyle = { display: 'flex' as const, justifyContent: 'space-between' as const, color: '#6B6B6B', fontSize: '13px', margin: '4px 0' }
+const grandTotalStyle = { display: 'flex' as const, justifyContent: 'space-between' as const, color: '#C2185B', fontSize: '16px', fontWeight: 700, margin: '8px 0', padding: '8px 0', borderTop: '1px solid #EDD5CC' }
 const buttonContainerStyle = { textAlign: 'center' as const, margin: '24px 0' }
 const buttonStyle = { backgroundColor: '#C2185B', borderRadius: '6px', color: '#ffffff', fontSize: '14px', fontWeight: 600, padding: '12px 32px', textDecoration: 'none', display: 'inline-block' }
 const hrStyle = { border: 'none', borderTop: '1px solid #EDD5CC', margin: '24px 0' }

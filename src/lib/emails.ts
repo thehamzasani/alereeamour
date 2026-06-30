@@ -24,14 +24,15 @@ export async function sendWelcomeEmail(
 }
 
 export async function sendOrderConfirmedEmail(
-  order: { orderNumber: string; subtotal: number; shippingAmount: number; codFee: number; total: number },
-  user: { name: string; email: string }
+  order: { id: string; orderNumber: string; subtotal: number; shippingAmount: number; codFee: number; discountAmount?: number; total: number },
+  user: { name: string; email: string },
+  items?: { name: string; quantity: number; price: number }[]
 ): Promise<void> {
   const { default: OrderConfirmedEmail } = await import('@/emails/OrderConfirmedEmail')
   await sendReactEmail({
     to: user.email,
     subject: `Order Confirmed — ${order.orderNumber}`,
-    react: OrderConfirmedEmail({ order: { ...order, items: [] }, user }),
+    react: OrderConfirmedEmail({ order: { ...order, items: items ?? [] }, user }),
   })
 }
 
