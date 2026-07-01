@@ -126,7 +126,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         >
           <Button
             size="sm"
-            className="w-full bg-white/90 text-foreground backdrop-blur-sm hover:bg-white"
+            className="w-full bg-background/90 text-foreground backdrop-blur-sm hover:bg-background"
             onClick={handleQuickAdd}
             disabled={adding || totalStock === 0}
           >

@@ -2,6 +2,7 @@
 
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useSession } from 'next-auth/react'
+import { toast } from 'sonner'
 import type { CartItemWithProduct } from '@/types'
 
 export function useCart() {
@@ -35,6 +36,7 @@ export function useCart() {
       return res.json()
     },
     onSuccess: () => {
+      toast.success('Added to cart! 🛍')
       queryClient.invalidateQueries({ queryKey: ['cart'] })
     },
   })
@@ -56,8 +58,12 @@ export function useCart() {
       }
       return { previous }
     },
+    onSuccess: () => {
+      toast.success('Item removed from cart')
+    },
     onError: (_err, _id, context) => {
       if (context?.previous) queryClient.setQueryData(['cart'], context.previous)
+      toast.error('Failed to remove item')
     },
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['cart'] })

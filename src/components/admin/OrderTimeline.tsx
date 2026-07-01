@@ -89,7 +89,7 @@ export default function OrderTimeline({ order }: OrderTimelineProps) {
                 </p>
               )}
               {isCancelled && step.key === 'PENDING_PAYMENT' && (
-                <p className="text-xs text-red-500">
+                <p className="text-xs text-destructive">
                   {order.status === 'CANCELLED' ? 'Cancelled' : 'Refunded'}
                 </p>
               )}

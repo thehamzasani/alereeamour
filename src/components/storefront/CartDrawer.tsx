@@ -51,7 +51,7 @@ export default function CartDrawer() {
           <>
             <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
               {freeShippingRemaining > 0 && (
-                <div className="rounded-lg bg-brand-light/20 p-3 text-center text-xs text-muted-foreground">
+                <div className="rounded-lg bg-brand-light/20 dark:bg-brand/20 p-3 text-center text-xs text-muted-foreground">
                   <p className="mb-1">
                     Add <span className="font-semibold text-brand">{formatPrice(freeShippingRemaining)}</span> more for
                     free shipping!
